@@ -1,0 +1,10 @@
+pandas
+numpy
+scikit-learn
+imbalanced-learn
+geopy
+python-docx
+joblib
+SQLAlchemy
+python-dotenv
+psycopg2-binary

@@ -1,0 +1,38 @@
+# Variables d'environnement (Sécurité : Ne jamais commiter !)
+.env
+
+# Fichiers de données (Générés depuis la base de données)
+data/*.csv
+data/*.json
+
+# Modèles sauvegardés (Fichiers lourds et générés)
+Finalmodels/*.pkl
+Finalmodels/*.joblib
+models/*.pkl
+
+# Rapports générés automatiquement
+docs/*.docx
+docs/*.pdf
+
+# Dossiers de Logs
+logs/*.log
+
+# Fichiers temporaires et cache Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+
+# Environnements virtuels
+venv/
+.venv/
+env/
+.env_python/
+
+# Fichiers de configuration IDE et OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
