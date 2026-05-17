@@ -20,50 +20,81 @@
 
 <br>
 
-## Overview
+---
 
-This project implements a complete, automated data science workflow. It handles everything from database connections to data cleaning, modeling, and automated report generation. It focuses on two main predictive tasks:
+## 🎯 Executive Summary
 
-1. **Price Regression**: Predicting the continuous price of real estate properties using Linear Regression and Random Forest Regressors.
-2. **Luxury Classification**: Identifying high-end, luxury properties using SMOTE for class balancing, followed by Logistic Regression and Random Forest Classifiers.
+> An end-to-end Machine Learning ecosystem built to automate real estate analysis. From database ingestion to advanced modeling and automated reporting, this pipeline minimizes manual intervention while maximizing predictive accuracy.
 
-## Pipeline Architecture
+### 🧠 Core Predictive Tasks
 
-- **Data Integration**: Connects dynamically to a PostgreSQL database (`ml_schema`) using SQLAlchemy to fetch the latest property data.
-- **Data Cleaning & Imputation**: Eliminates duplicates and anomalous data (e.g., surfaces > 1000 m²). Employs grouped median strategies to impute missing geographical coordinates intelligently.
-- **Feature Engineering**: Derives new composite features such as `rooms_density`, `surface_per_room`, and calculates geodesic distance to the city center.
-- **Model Training**: Standardizes features, encodes categorical variables, and trains optimized models.
-- **Automated Reporting**: Generates a formatted `.docx` report summarizing evaluation metrics (MAE, RMSE, F1-Score, ROC-AUC) and feature importance.
+| Task | Objective | Target Variable | Algorithms Used | Key Metrics |
+| :--- | :--- | :--- | :--- | :--- |
+| **Regression** | Predict continuous property values | `price` | Linear Regression, Random Forest | MAE, RMSE, R² |
+| **Classification** | Identify high-end luxury assets | `luxury_flag` | Logistic Regression, Random Forest | Accuracy, F1-Score, ROC-AUC |
 
-## Directory Structure
+---
+
+## ⚙️ Pipeline Architecture
+
+The workflow is completely automated and structured into 5 sequential stages:
+
+**1. Data Integration (PostgreSQL)**
+Data is dynamically fetched from the `ml_schema` database using **SQLAlchemy**, ensuring the models always train on the most recent property data.
+
+**2. Cleaning & Smart Imputation**
+*   Eliminates anomalies (e.g., properties > 1000 m²).
+*   Imputes missing geographical coordinates using localized **Grouped Medians** (by city and district).
+
+**3. Advanced Feature Engineering**
+*   Generates composite metrics: `rooms_density`, `surface_per_room`.
+*   Computes spatial relationships: **Geodesic distance** to Casablanca's city center.
+
+**4. Model Training & Optimization**
+*   Addresses class imbalances in luxury properties using **SMOTE**.
+*   Applies `StandardScaler` and `OneHotEncoder` before fitting optimized models.
+
+**5. Automated Insights Generation**
+Automatically compiles a formatted `.docx` report summarizing model performances, regression errors, classification matrices, and global feature importance.
+
+---
+
+## 📂 Project Structure
+
+<details>
+<summary><b>Click to expand the repository tree</b></summary>
+<br>
 
 ```text
 machine_learning_pipeline/
-├── asset/              # Project assets (Logo)
-├── config/             # Database connection and environment config
-├── data/               # Local CSV snapshots of the database
-├── docs/               # Auto-generated Word reports
-├── Finalmodels/        # Serialized trained models (.pkl)
-├── logs/               # Execution logs
-├── models/             # Training scripts (Regression & Classification)
+├── asset/              # Project visual assets (Logo)
+├── config/             # Environment & PostgreSQL credentials
+├── data/               # Local CSV dataset snapshots
+├── docs/               # Auto-generated .docx ML reports
+├── Finalmodels/        # Serialized models ready for deployment (.pkl)
+├── logs/               # Execution trace logs
+├── models/             # ML training algorithms
 ├── notebooks/          # Exploratory Data Analysis (EDA)
-├── src/                # Core modules (Cleaning, Encoding, SMOTE, etc.)
+├── src/                # Core ML modules (Cleaning, SMOTE, Scaling)
 ├── main.py             # Main execution orchestrator
-├── requirment.txt      # Project dependencies
+├── requirment.txt      # Python dependencies
 └── .gitignore          # Version control ignore rules
 ```
+</details>
 
-## Setup & Execution
+---
 
-**1. Clone the repository and navigate to the folder:**
+## 🚀 Setup & Execution
+
+**1. Clone the repository**
 ```bash
 git clone <repository_url>
 cd machine_learning_pipeline
 ```
 
-**2. Configure the environment:**
-Create a `.env` file in the root directory with your PostgreSQL credentials:
-```env
+**2. Configure the Environment**
+Create a `.env` file in the root directory to link your database:
+```ini
 DB_USER=your_user
 DB_PASSWORD=your_password
 DB_HOST=localhost
@@ -71,12 +102,13 @@ DB_PORT=5432
 DB_NAME=your_database
 ```
 
-**3. Install dependencies:**
+**3. Install Dependencies**
 ```bash
 pip install -r requirment.txt
 ```
 
-**4. Run the pipeline:**
+**4. Launch the Pipeline**
+Execute the orchestrator to run the full workflow from data extraction to report generation:
 ```bash
 python main.py
 ```
